@@ -149,7 +149,7 @@ The project also includes a manual test plan in [`docs/TestPlan.md`](docs/TestPl
 
 ## Author
 
-**Meriem Boudebza**
+**Meriem Boudebza**  BSc Computer Science (AI), SEGi University / University of Hertfordshire
 
 ## Project Note
 
