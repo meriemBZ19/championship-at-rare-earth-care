@@ -1,0 +1,279 @@
+@startuml
+
+/' diagram meta data start
+config=StructureConfiguration;
+{
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": true,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": true,
+    "cutInterfaceStructures": true,
+    "cutDataStructures": true,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showClassGenericTypes": true,
+    "showMethods": true,
+    "showMethodParameterNames": true,
+    "showMethodParameterTypes": true,
+    "showMethodReturnType": true,
+    "showPackageLevels": 2,
+    "showDetailedClassStructure": true
+  },
+  "rootClass": "App",
+  "extensionCallbackMethod": "" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="TB"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_1469023177 { 
+   	label=GameGUI
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   GameGUI1469023177[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)GameGUI</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   outputArea: JTextArea [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   tournament: Tournament [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- buildFooterPanel(): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildMenuBar(): JMenuBar</TD></TR>
+<TR><TD ALIGN="LEFT" >- handleAttemptChallenge()</TD></TR>
+<TR><TD ALIGN="LEFT" >- handleRecruitChampion()</TD></TR>
+<TR><TD ALIGN="LEFT" >- handleViewChallenge()</TD></TR>
+<TR><TD ALIGN="LEFT" >- handleViewChampion()</TD></TR>
+<TR><TD ALIGN="LEFT" >- handleViewState(e: ActionEvent)</TD></TR>
+<TR><TD ALIGN="LEFT" >- initialise()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ launch(vizierName: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- makeMenuItem(label: String, listener: ActionListener): JMenuItem</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_1496410249 { 
+   	label=Champion
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   Champion1496410249[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Champion</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   corePower: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   entryCost: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   homeland: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   name: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   specialties: Set&lt;ChallengeType&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   state: ChampionState [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   title: String [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ canAttempt(challenge: Challenge): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ defeat()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ enlist()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getEffectivePower(challenge: Challenge): int</TD></TR>
+<TR><TD ALIGN="LEFT" >+ retire()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_2125598246 { 
+   	label=GameUI
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   GameUI2125598246[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)GameUI</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   input: Scanner [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   tournament: Tournament [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- attemptChallenge()</TD></TR>
+<TR><TD ALIGN="LEFT" >- displayMenu()</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadState()</TD></TR>
+<TR><TD ALIGN="LEFT" >- recruitChampion()</TD></TR>
+<TR><TD ALIGN="LEFT" >- releaseChampion()</TD></TR>
+<TR><TD ALIGN="LEFT" >- saveState()</TD></TR>
+<TR><TD ALIGN="LEFT" >- showChallengeDetails()</TD></TR>
+<TR><TD ALIGN="LEFT" >- showChampionDetails()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ start()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_66049 { 
+   	label=App
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   App66049[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)App</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ main(args: String[])</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_888366013 { 
+   	label=Challenge
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   Challenge888366013[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Challenge</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   category: ChallengeType [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   difficulty: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   narrative: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   number: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   penalty: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   reward: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   title: String [0..1]</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_997471753 { 
+   	label=Tournament
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   Tournament997471753[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Tournament</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   activityLog: List&lt;String&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   challengeMap: Map&lt;Integer, Challenge&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   championPool: Map&lt;String, Champion&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   treasury: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   vizier: String [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- activeTeamCount(): int</TD></TR>
+<TR><TD ALIGN="LEFT" >- addChampion(c: Champion)</TD></TR>
+<TR><TD ALIGN="LEFT" >- detailedChampion(c: Champion): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ enterChampion(name: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getChallengeDetails(number: int): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getChampionDetails(name: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- importState(other: Tournament)</TD></TR>
+<TR><TD ALIGN="LEFT" >- initialise(vizierName: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadChallengeFile(filename: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ loadGame(file: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- locateChampion(name: String): Champion</TD></TR>
+<TR><TD ALIGN="LEFT" >+ meetChallenge(challengeNumber: int): int</TD></TR>
+<TR><TD ALIGN="LEFT" >- registerChallenges()</TD></TR>
+<TR><TD ALIGN="LEFT" >- registerChampions()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ retireChampion(name: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ saveGame(file: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- summaryChampion(c: Champion): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ viewAvailableChampions(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ viewChallenges(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ viewTeam(): String</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+'edges    
+App66049 -> GameGUI1469023177[label="main() -> launch()"];
+App66049 -> GameUI2125598246[label="main() -> start()"];
+GameGUI1469023177 -> Tournament997471753[label="tournament
+[0..1]"];
+GameUI2125598246 -> Tournament997471753[label="tournament
+[0..1]"];
+Tournament997471753 -> Challenge888366013[label="challengeMap
+[0..*]"];
+Tournament997471753 -> Champion1496410249[label="championPool
+[0..*]"];
+    
+}
+@enduml

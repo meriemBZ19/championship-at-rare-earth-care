@@ -1,0 +1,8 @@
+# number|name|type|difficulty|reward|penalty|description
+1|Phantasmal Riddle|MYSTIC|16|120|60|Solve the riddle woven in starlight.
+2|Siege at Emberwall|MARTIAL|15|150|70|Defend the Emberwall gates from raiders.
+3|Courtly Intrigue|POLITICAL|14|130|60|Outmaneuver rivals in the Sun Court.
+4|Trial of Roots|TRIAL|17|180|80|Prove worth to the elder spirits.
+5|Wild Hunt|WILD|13|100|50|Track the spectral elk across the tundra.
+6|Mist Bazaar Heist|POLITICAL|12|110|45|Foil thieves attempting to plunder the bazaar.
+
